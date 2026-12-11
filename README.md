@@ -57,3 +57,10 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Ajout de liens YouTube publics et lecture intégrée via le lecteur YouTube sans cookies.
 - Bibliothèque locale des liens enregistrés, recherche dans cette bibliothèque et retrait des éléments.
 - Limites : la recherche globale dans le catalogue YouTube nécessite l’API YouTube Data et une configuration serveur ; aucun téléchargement de vidéos YouTube n’est proposé. Le téléchargement hors connexion devra être réservé aux fichiers appartenant à l’utilisateur ou autorisés par leur auteur.
+
+
+### Amélioration générale — navigation mobile
+- Ajout d’une barre de navigation mobile fixe avec accès direct aux Messages, Groupes, Statuts, Vidéos et Paramètres.
+- Icônes SVG cohérentes avec la navigation de bureau, états actifs visibles et attributs d’accessibilité (`aria-label`, `aria-current`).
+- Prise en compte de la zone de sécurité inférieure des téléphones et masquage de la barre pendant une conversation ouverte.
+- Cette amélioration concerne l’interface ; les fonctions nécessitant un serveur restent signalées comme démonstratives.
