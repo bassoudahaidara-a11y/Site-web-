@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(self), geolocation=()">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:">
 <meta name="theme-color" content="#171b3b"><meta name="description" content="WhatsApp Bassouda — une messagerie élégante et légère.">
 <link rel="manifest" href="manifest.json"><title>WhatsApp Bassouda</title>
 <style>
@@ -281,7 +281,7 @@ body.softmode .bubble.mine{background:linear-gradient(135deg,#e5f7f3,#e8edff)}
 <button data-tab="channels"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-megaphone"></use></svg><span class="navtext">Chaînes</span></button>
 <button data-tab="status"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-circle"></use></svg><span class="navtext">Statuts</span></button>
 <button data-tab="calls"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"></use></svg><span class="navtext">Appels</span></button><button data-tab="videos"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-video"></use></svg><span class="navtext">Vidéos</span></button>
-</nav><div class="railbottom"><div class="navlabel">PRÉFÉRENCES</div><nav class="nav"><button data-tab="settings"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"></use></svg><span class="navtext">Paramètres</span></button></nav><div class="profilemini"><div class="avatar">B</div><div><strong>Bassouda</strong><small>Mon profil · Démo</small></div></div></div></aside>
+</nav><div class="railbottom"><div class="navlabel">PRÉFÉRENCES</div><nav class="nav"><button data-tab="settings"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"></use></svg><span class="navtext">Paramètres</span></button></nav><div class="profilemini"><div class="avatar">U</div><div><strong>Votre profil</strong><small>Mon profil · Démo</small></div></div></div></aside>
 <nav class="mobile-nav" aria-label="Navigation principale">
 <button class="active" data-tab="chats" aria-label="Messages" aria-current="page"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-message"></use></svg><span>Messages</span></button>
 <button data-tab="groups" aria-label="Groupes"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-users"></use></svg><span>Groupes</span></button>
@@ -298,12 +298,12 @@ body.softmode .bubble.mine{background:linear-gradient(135deg,#e5f7f3,#e8edff)}
 <div class="ai-backdrop" id="aiBackdrop" hidden><section class="ai-panel" role="dialog" aria-modal="true" aria-labelledby="aiTitle"><header class="ai-top"><div aria-hidden="true">✦</div><div><strong id="aiTitle">Assistant IA — Études</strong><small>Propulsé par Groq · Aide aux exercices</small></div><button class="ai-close" id="aiClose" aria-label="Fermer">×</button></header><div class="ai-hint">Pose une question, colle un énoncé ou demande une explication étape par étape. Vérifie toujours les réponses importantes.</div><div class="ai-disabled" id="aiSetupNotice">L’assistant sera disponible après configuration du projet Supabase et de la clé Groq côté serveur.</div><div class="ai-thread" id="aiThread" aria-live="polite"><div class="ai-msg">Bonjour ! Je peux t’aider à comprendre un cours et résoudre un exercice étape par étape.</div></div><form class="ai-compose" id="aiForm"><textarea id="aiPrompt" rows="2" maxlength="6000" placeholder="Écris ta question ou ton exercice..." required></textarea><button id="aiSend" type="submit">Envoyer</button></form></section></div>
 <div class="sheetbackdrop" id="profileSheet" hidden>
 <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-<header class="sheettop"><div class="sheettoprow"><span class="eyebrow" style="color:#8fe5df">ESPACE PERSONNEL</span><button class="sheetclose" id="closeSheet" aria-label="Fermer">×</button></div><h2 id="sheetTitle">Votre profil</h2><p>Personnalisez votre présence sur WhatsApp Bassouda.</p><div class="profilehero"><div class="profilephoto" id="profilePhoto">B</div><div><strong id="profilePreviewName">Bassouda</strong><small>Profil de démonstration</small></div></div></header>
+<header class="sheettop"><div class="sheettoprow"><span class="eyebrow" style="color:#8fe5df">ESPACE PERSONNEL</span><button class="sheetclose" id="closeSheet" aria-label="Fermer">×</button></div><h2 id="sheetTitle">Votre profil</h2><p>Personnalisez votre présence sur WhatsApp Bassouda.</p><div class="profilehero"><div class="profilephoto" id="profilePhoto">U</div><div><strong id="profilePreviewName">Votre nom</strong><small>Profil de démonstration</small></div></div></header>
 <div class="sheetbody"><div class="sheetsection">INFORMATIONS DU PROFIL</div>
 <div class="sheetgrid">
-<label class="sheetfield">Nom affiché<input id="profileName" value="Bassouda" maxlength="40"></label>
+<label class="sheetfield">Nom affiché<input id="profileName" value="" maxlength="40"></label>
 <label class="sheetfield">Photo de profil<input id="profileImage" type="file" accept="image/*"></label>
-<label class="sheetfield full">À propos<textarea id="profileBio" rows="2" maxlength="120" placeholder="Quelques mots sur vous...">Disponible sur WhatsApp Bassouda ✨</textarea></label>
+<label class="sheetfield full">À propos<textarea id="profileBio" rows="2" maxlength="120" placeholder="Quelques mots sur vous..."></textarea></label>
 <label class="sheetfield">Téléphone<input value="À configurer" disabled></label>
 <label class="sheetfield">Adresse e-mail<input value="À configurer" disabled></label>
 </div>
