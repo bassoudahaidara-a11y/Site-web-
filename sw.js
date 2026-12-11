@@ -1,5 +1,5 @@
-const CACHE = "whatsapp-bassouda-v11";
-const APP_FILES = ["./", "./index.html", "./manifest.json"];
+const CACHE = "whatsapp-bassouda-v12";
+const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
