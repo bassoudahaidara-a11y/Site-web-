@@ -90,3 +90,15 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Architecture cible : Supabase Auth pour les comptes, Postgres avec RLS pour les conversations et membres, Realtime pour les nouveaux messages, Storage privé pour les médias, Web Push pour les notifications et WebRTC avec signalisation serveur pour les appels.
 - Économie de données : pagination des conversations, synchronisation incrémentale par curseur, images miniatures, chargement des médias uniquement à la demande, compression côté client avant envoi lorsque possible, et file d'attente hors connexion. Ces mécanismes nécessitent le backend et le stockage distant ; ils ne sont pas encore présentés comme actifs.
 - Limite importante : aucun compte Supabase n'est configuré dans le dépôt. Les clés privées ne doivent jamais être placées dans le code du navigateur. L'intégration réelle nécessitera l'URL et la clé publique anon du projet, puis des politiques RLS vérifiées ; les secrets serveur resteront côté serveur.
+
+
+## Assistant IA Groq et préparation Android — décembre 2026
+- Ajout d'un panneau d'assistant IA dans l'en-tête des conversations, pensé pour l'aide aux exercices en français.
+- Le navigateur appelle uniquement la fonction Supabase `groq-assistant`. La clé `GROQ_API_KEY` doit être ajoutée comme secret dans Supabase Edge Function Secrets ; elle ne doit jamais être copiée dans `config.js`, l'APK ou GitHub.
+- La fonction exige une session utilisateur Supabase valide, limite le nombre et la taille des messages et appelle l'API Groq avec le modèle `llama-3.3-70b-versatile`. Les quotas et disponibilités dépendent du compte Groq ; « gratuit » ne signifie pas illimité.
+- Ajout d'une migration SQL initiale : profils, conversations, membres, messages, index, règles RLS et bucket privé pour médias. Cette migration doit être exécutée dans le projet Supabase avant l'utilisation réelle.
+- Authentification e-mail Supabase raccordée dans le navigateur. L'inscription peut nécessiter la confirmation e-mail ; la connexion par numéro nécessite encore un fournisseur SMS et n'est pas activée.
+- Les valeurs `SUPABASE_URL` et `SUPABASE_ANON_KEY` de `config.js` sont des paramètres publics à renseigner après création du projet. Aucun secret serveur n'y est autorisé.
+- Ajout de Capacitor et d'un workflow GitHub Actions pour générer un APK Android de test et le publier comme artefact de compilation.
+- Le profil ne reçoit plus automatiquement le nom du propriétaire du projet : chaque personne choisit son propre nom d'affichage.
+- Le workflow Android doit être exécuté et son artefact vérifié avant de déclarer l'APK prêt. Le backend doit être configuré séparément.
