@@ -11,6 +11,7 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Conversations améliorées : bulles plus lisibles, horodatage et indication visuelle des messages envoyés.
 - Messages texte de démonstration conservés localement dans le navigateur (pas de synchronisation Internet).
 - Enregistrement et lecture de notes vocales locales via le microphone, avec permission navigateur et limite de deux minutes ; les fichiers audio restent temporaires et ne sont pas transmis.
+- Pièces jointes locales : aperçu image/vidéo/audio et accès aux PDF/fichiers texte, avec types autorisés et limite de 10 Mo ; aucun fichier n’est téléversé.
 - Profil local de démonstration avec aperçu de photo et choix de thème.
 - Espace Contacts avec recherche et raccourci vers les conversations de démonstration.
 - Espace Groupes avec cartes de présentation et création de groupes en aperçu local.
@@ -18,10 +19,11 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Espace Paramètres avec préférences interactives locales et accès au profil.
 - Navigation mobile inférieure dédiée, en complément de la navigation latérale sur grand écran.
 - Interface visuelle harmonisée sur tous les espaces, avec cartes, états vides, retours d’action et adaptations aux petits écrans.
-- Manifest PWA et service worker pour la mise en cache de l'interface.
+- Manifest PWA et service worker avec cache limité aux ressources de même origine, actualisation réseau de la page et suppression des anciens caches.
+- Premières protections navigateur : politique CSP via meta, politique de référent, permissions caméra/micro et restrictions des objets intégrés.
 
 ## Important
-Cette version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel. Les notes vocales sont des enregistrements temporaires sur l'appareil : elles ne sont ni envoyées ni synchronisées.
+Cette version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Les pièces jointes et les notes vocales sont uniquement locales et temporaires ; elles ne sont pas téléversées. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel. Les notes vocales sont des enregistrements temporaires sur l'appareil : elles ne sont ni envoyées ni synchronisées.
 
 ## Prochaines étapes techniques
 1. Configurer un backend d'authentification (par exemple Supabase) et vérifier les e-mails / numéros selon les moyens disponibles.
@@ -35,3 +37,11 @@ Cette version est une **maquette interactive côté navigateur**, pas encore un 
 
 ## Tester
 Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pages. Le service worker exige localhost ou HTTPS.
+
+
+## Sécurité : état et limites
+- Ne saisissez pas de vrais mots de passe ou données confidentielles dans la maquette : les formulaires de compte ne sont pas reliés à un serveur.
+- La politique CSP actuelle est déclarée dans le HTML et autorise encore les scripts et styles intégrés, nécessaires à cette version monofichier. Elle constitue une première barrière, pas une configuration idéale.
+- Les directives de sécurité qui doivent être envoyées comme en-têtes HTTP (notamment `Content-Security-Policy` avec `frame-ancestors`, `Strict-Transport-Security`, `X-Content-Type-Options` et `Permissions-Policy`) doivent être configurées chez l’hébergeur. Une balise meta ne remplace pas ces en-têtes.
+- Le service worker ne met en cache que les requêtes GET de même origine, évite les chemins API et utilise le réseau en priorité pour la page principale. Il ne doit jamais être considéré comme un système d'authentification ou de chiffrement.
+- Avant le lancement public : backend d'authentification, règles d'accès serveur (RLS), validation côté serveur, limitation de débit, journalisation sans secrets, stockage privé des médias, HTTPS et audit indépendant du chiffrement de bout en bout.
