@@ -8,7 +8,9 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Les formulaires d'authentification sont uniquement visuels : aucune vérification serveur ni création de compte réelle.
 - Les mots de passe, numéros et e-mails saisis ne sont pas enregistrés par cette maquette.
 - Interface responsive, liste de discussions, recherche, filtres Toutes / Non lues / Favoris et navigation mobile.
-- Favoris et ouverture des discussions dans la maquette ; messages de démonstration encore conservés en mémoire de la page.
+- Conversations améliorées : bulles plus lisibles, horodatage et indication visuelle des messages envoyés.
+- Messages texte de démonstration conservés localement dans le navigateur (pas de synchronisation Internet).
+- Enregistrement et lecture de notes vocales locales via le microphone, avec permission navigateur et limite de deux minutes ; les fichiers audio restent temporaires et ne sont pas transmis.
 - Profil local de démonstration avec aperçu de photo et choix de thème.
 - Espace Contacts avec recherche et raccourci vers les conversations de démonstration.
 - Espace Groupes avec cartes de présentation et création de groupes en aperçu local.
@@ -19,7 +21,7 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Manifest PWA et service worker pour la mise en cache de l'interface.
 
 ## Important
-Cette version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel.
+Cette version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel. Les notes vocales sont des enregistrements temporaires sur l'appareil : elles ne sont ni envoyées ni synchronisées.
 
 ## Prochaines étapes techniques
 1. Configurer un backend d'authentification (par exemple Supabase) et vérifier les e-mails / numéros selon les moyens disponibles.
