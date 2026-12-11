@@ -7,9 +7,12 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Mode démo accessible sans créer de compte.
 - Les formulaires d'authentification sont uniquement visuels : aucune vérification serveur ni création de compte réelle.
 - Les mots de passe, numéros et e-mails saisis ne sont pas enregistrés par cette maquette.
-- Interface responsive, liste de discussions de démonstration, recherche et navigation mobile.
-- Conversation locale de démonstration (les messages restent dans la mémoire de la page).
-- Onglets Messages, Groupes, Chaînes, Statuts, Appels et Paramètres (plusieurs rubriques sont encore des espaces de démonstration).
+- Interface responsive, liste de discussions, recherche, filtres Toutes / Non lues / Favoris et navigation mobile.
+- Favoris et ouverture des discussions dans la maquette ; messages de démonstration encore conservés en mémoire de la page.
+- Profil local de démonstration avec aperçu de photo et choix de thème.
+- Espace Contacts avec recherche et raccourci vers les conversations de démonstration.
+- Espace Groupes avec cartes de présentation et création de groupes en aperçu local.
+- Onglets Chaînes, Statuts et Appels encore en attente de connexion aux services réels.
 - Manifest PWA et service worker pour la mise en cache de l'interface.
 
 ## Important
