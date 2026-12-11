@@ -71,3 +71,12 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Le nom et la biographie sont restaurés à l’ouverture de l’application et rechargés dans la fenêtre de profil.
 - Le profil et sa photo restent locaux à cet appareil ; ils ne sont pas synchronisés avec d’autres utilisateurs.
 - Le thème choisi reste enregistré localement.
+
+
+### Troisième et dernière amélioration générale — fiabilité de l’interface
+- Suppression d’une seconde barre de navigation mobile qui faisait apparaître des commandes en double.
+- Les notifications d’action sont désormais affichées au-dessus de toutes les rubriques, y compris lorsque la conversation n’est pas ouverte, et annoncées aux lecteurs d’écran.
+- L’ouverture de l’onglet Paramètres ne déclenche plus automatiquement la fenêtre Profil ; celle-ci reste accessible depuis le bouton de modification du profil.
+- Correction de l’actualisation de la photo miniature après l’enregistrement du profil.
+- Cache du service worker actualisé pour que les appareils récupèrent la nouvelle interface.
+- Ces corrections améliorent la maquette locale ; elles ne remplacent pas un serveur de comptes, de messages, d’appels ou de stockage.
