@@ -12,11 +12,11 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Messages texte de démonstration conservés localement dans le navigateur (pas de synchronisation Internet).
 - Enregistrement et lecture de notes vocales locales via le microphone, avec permission navigateur et limite de deux minutes ; les fichiers audio restent temporaires et ne sont pas transmis.
 - Pièces jointes locales : aperçu image/vidéo/audio et accès aux PDF/fichiers texte, avec types autorisés et limite de 10 Mo ; aucun fichier n’est téléversé.
-- Profil local de démonstration avec aperçu de photo et choix de thème.
+- Profil local de démonstration : nom, biographie, préférences et thème conservés dans le navigateur ; aperçu de photo disponible pendant la session.
 - Espace Contacts avec recherche et raccourci vers les conversations de démonstration.
-- Espace Groupes avec cartes de présentation et création de groupes en aperçu local.
-- Espaces Chaînes, Statuts et Appels avec cartes et historiques de démonstration ; les actions réseau restent à connecter.
-- Espace Paramètres avec préférences interactives locales et accès au profil.
+- Espace Groupes avec cartes de présentation et création de groupes en aperçu local, conservés dans le navigateur.
+- Espaces Chaînes, Statuts et Appels avec cartes et historiques de démonstration ; les abonnements aux chaînes sont conservés localement, les actions réseau restent à connecter.
+- Espace Paramètres avec préférences interactives conservées localement (économie de données, confirmations de lecture, affichage compact) et accès au profil.
 - Navigation mobile inférieure dédiée, en complément de la navigation latérale sur grand écran.
 - Interface visuelle harmonisée sur tous les espaces, avec cartes, états vides, retours d’action et adaptations aux petits écrans.
 - Manifest PWA et service worker avec cache limité aux ressources de même origine, actualisation réseau de la page et suppression des anciens caches.
