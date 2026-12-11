@@ -1,4 +1,4 @@
-const CACHE = "whatsapp-bassouda-v7";
+const CACHE = "whatsapp-bassouda-v8";
 const APP_FILES = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", event => {
