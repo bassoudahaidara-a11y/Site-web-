@@ -1,0 +1,46 @@
+name: Construire l'APK Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.json'
+      - 'sw.js'
+      - 'icon.svg'
+      - 'config.js'
+      - 'package.json'
+      - 'capacitor.config.ts'
+      - 'scripts/**'
+      - '.github/workflows/android.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Installer les dépendances
+        run: npm install
+      - name: Préparer les fichiers web
+        run: npm run prepare:web
+      - name: Générer le projet Android Capacitor
+        run: npx cap add android
+      - name: Synchroniser l'application
+        run: npx cap sync android
+      - name: Compiler l'APK de test
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Publier l'APK de test
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-bassouda-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
