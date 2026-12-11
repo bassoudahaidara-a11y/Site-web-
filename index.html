@@ -351,18 +351,20 @@ $("demobtn").onclick=()=>{authscreen.style.display="none";$("app").style.display
 
 const profileSheet=$("profileSheet");
 const savedProfile=readLocal("wb_demo_profile_v1",{name:"Bassouda",bio:"Disponible sur WhatsApp Bassouda ✨"});
-let chosenPhoto="";
+let chosenPhoto=savedProfile.photo||"";
 $("profilePreviewName").textContent=savedProfile.name||"Bassouda";
 $("profileName").value=savedProfile.name||"Bassouda";
 $("profileBio").value=savedProfile.bio||"";
-function showProfile(){profileSheet.hidden=false;$("profileName").value=$("profilePreviewName").textContent;$("profileName").focus()}
+function paintProfilePhoto(src){const photo=$("profilePhoto"),miniHost=document.querySelector(".profilemini .avatar");photo.innerHTML="";miniHost.innerHTML="";if(src){const img=document.createElement("img");img.src=src;img.alt="Photo de profil";photo.append(img);const mini=document.createElement("img");mini.src=src;mini.alt="";miniHost.append(mini)}else{const initial=(savedProfile.name||"Bassouda").slice(0,1).toUpperCase();photo.textContent=initial;miniHost.textContent=initial}}
+paintProfilePhoto(chosenPhoto);
+function showProfile(){profileSheet.hidden=false;$("profileName").value=$("profilePreviewName").textContent;$("profileBio").value=savedProfile.bio||"";$("profileName").focus()}
 function hideProfile(){profileSheet.hidden=true}
 $("closeSheet").onclick=hideProfile;$("cancelProfile").onclick=hideProfile;
 profileSheet.addEventListener("click",e=>{if(e.target===profileSheet)hideProfile()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!profileSheet.hidden)hideProfile();if(e.key==="Escape"&&!groupDialog.hidden)hideGroupDialog()});
 $("profileName").addEventListener("input",e=>{$("profilePreviewName").textContent=e.target.value||"Votre nom"});
-$("profileImage").addEventListener("change",e=>{let file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){toast("Choisissez un fichier image.");return}if(file.size>3*1024*1024){toast("Image trop volumineuse : 3 Mo maximum pour cet aperçu.");e.target.value="";return}let reader=new FileReader();reader.onload=()=>{chosenPhoto=reader.result;$("profilePhoto").innerHTML="";let img=document.createElement("img");img.src=chosenPhoto;$("profilePhoto").append(img);document.querySelector(".profilemini .avatar").innerHTML="";let mini=document.createElement("img");mini.src=chosenPhoto;document.querySelector(".profilemini .avatar").append(mini)};reader.readAsDataURL(file)});
-$("saveProfile").onclick=()=>{let name=$("profileName").value.trim()||"Bassouda";writeLocal("wb_demo_profile_v1",{name,bio:$("profileBio").value.trim()});$("profilePreviewName").textContent=name;document.querySelector(".profilemini strong").textContent=name;document.querySelector(".profilemini small").textContent="Mon profil · Démo";document.querySelector(".profilemini .avatar").textContent=chosenPhoto?"":name.slice(0,1).toUpperCase();toast("Aperçu du profil mis à jour sur cet appareil.");hideProfile()};
+$("profileImage").addEventListener("change",e=>{let file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){toast("Choisissez un fichier image.");return}if(file.size>1024*1024){toast("Image trop volumineuse : limite de 1 Mo pour le stockage local.");e.target.value="";return}let reader=new FileReader();reader.onload=()=>{chosenPhoto=reader.result;paintProfilePhoto(chosenPhoto)};reader.onerror=()=>toast("Impossible de lire cette image.");reader.readAsDataURL(file)});
+$("saveProfile").onclick=()=>{let name=$("profileName").value.trim()||"Bassouda";savedProfile={name,bio:$("profileBio").value.trim(),photo:chosenPhoto};writeLocal("wb_demo_profile_v1",savedProfile);$("profilePreviewName").textContent=name;document.querySelector(".profilemini strong").textContent=name;document.querySelector(".profilemini small").textContent="Mon profil · Démo";document.querySelector(".profilemini .avatar").textContent=chosenPhoto?"":name.slice(0,1).toUpperCase();toast("Aperçu du profil mis à jour sur cet appareil.");hideProfile()};
 document.querySelector(".profilemini").style.cursor="pointer";document.querySelector(".profilemini").title="Ouvrir mon profil";document.querySelector(".profilemini").addEventListener("click",showProfile);
 document.querySelectorAll('[data-tab="settings"]').forEach(el=>el.addEventListener("click",showProfile));
 document.querySelectorAll(".themechip").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".themechip").forEach(x=>x.classList.remove("active"));el.classList.add("active");document.body.classList.toggle("softmode",el.dataset.theme==="light");writeLocal("wb_demo_theme_v1",el.dataset.theme)}));
