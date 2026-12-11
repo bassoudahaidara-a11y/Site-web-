@@ -50,3 +50,10 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 ### Interface et icônes
 - Les commandes principales utilisent désormais des icônes SVG vectorielles intégrées (navigation, appels audio/vidéo, pièces jointes, emoji, microphone, envoi et réglages). Elles restent nettes sur écran haute densité et ne dépendent pas d'une police d'icônes ou d'un service externe.
 - Les boutons d'action ont des zones tactiles, des états de survol/focus et des libellés accessibles. Les appels restent des commandes de démonstration tant que la téléphonie réelle n'est pas intégrée.
+
+
+### Espace Vidéos (première version)
+- Rubrique Vidéos dans les navigations ordinateur et mobile.
+- Ajout de liens YouTube publics et lecture intégrée via le lecteur YouTube sans cookies.
+- Bibliothèque locale des liens enregistrés, recherche dans cette bibliothèque et retrait des éléments.
+- Limites : la recherche globale dans le catalogue YouTube nécessite l’API YouTube Data et une configuration serveur ; aucun téléchargement de vidéos YouTube n’est proposé. Le téléchargement hors connexion devra être réservé aux fichiers appartenant à l’utilisateur ou autorisés par leur auteur.
