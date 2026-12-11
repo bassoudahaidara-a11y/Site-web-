@@ -10,7 +10,7 @@ on:
       - 'icon.svg'
       - 'config.js'
       - 'package.json'
-      - 'capacitor.config.ts'
+      - 'capacitor.config.json'
       - 'scripts/**'
       - '.github/workflows/android.yml'
 permissions:
