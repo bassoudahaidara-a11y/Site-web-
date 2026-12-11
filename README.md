@@ -3,22 +3,27 @@
 Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers une vraie application de communication.
 
 ## État actuel
-- Interface responsive inspirée des habitudes des applications de messagerie.
-- Liste de discussions de démonstration, recherche et navigation mobile.
+- Écran d'accueil et formulaires d'inscription / connexion (nom, téléphone, e-mail et mot de passe).
+- Mode démo accessible sans créer de compte.
+- Les formulaires d'authentification sont uniquement visuels : aucune vérification serveur ni création de compte réelle.
+- Les mots de passe, numéros et e-mails saisis ne sont pas enregistrés par cette maquette.
+- Interface responsive, liste de discussions de démonstration, recherche et navigation mobile.
 - Conversation locale de démonstration (les messages restent dans la mémoire de la page).
-- Onglets Discussions, Statuts et Appels.
+- Onglets Messages, Groupes, Chaînes, Statuts, Appels et Paramètres (plusieurs rubriques sont encore des espaces de démonstration).
 - Manifest PWA et service worker pour la mise en cache de l'interface.
 
 ## Important
-Cette première version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel.
+Cette version est une **maquette interactive côté navigateur**, pas encore un service de messagerie Internet. Aucun compte réel, message distant, notification push, chiffrement de bout en bout, transfert de média ni appel audio/vidéo n'est opérationnel.
 
-## Prochaines étapes
-1. Choisir et configurer un backend (par exemple Supabase) pour authentification, base de données temps réel et stockage.
-2. Ajouter les profils, contacts, conversations privées et groupes avec règles de sécurité.
-3. Ajouter la synchronisation incrémentale, la compression et les limites de médias pour réduire la consommation de données.
-4. Ajouter notifications push.
-5. Ajouter WebRTC et un serveur de signalisation pour les appels audio/vidéo.
-6. Concevoir et auditer un chiffrement de bout en bout avant de présenter les conversations comme privées/sécurisées.
+## Prochaines étapes techniques
+1. Configurer un backend d'authentification (par exemple Supabase) et vérifier les e-mails / numéros selon les moyens disponibles.
+2. Ajouter les profils et les paramètres de compte, avec des politiques de sécurité adaptées.
+3. Créer les tables de conversations, membres, messages et accusés de réception, avec des règles d'accès (RLS).
+4. Ajouter le stockage sécurisé des avatars et médias.
+5. Ajouter la synchronisation incrémentale, la pagination et la compression pour réduire la consommation de données.
+6. Ajouter les notifications push.
+7. Ajouter WebRTC et un serveur de signalisation pour les appels audio/vidéo.
+8. Concevoir et auditer un chiffrement de bout en bout avant de présenter les conversations comme privées/sécurisées.
 
 ## Tester
 Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pages. Le service worker exige localhost ou HTTPS.
