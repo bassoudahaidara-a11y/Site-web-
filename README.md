@@ -102,3 +102,11 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Ajout de Capacitor et d'un workflow GitHub Actions pour générer un APK Android de test et le publier comme artefact de compilation.
 - Le profil ne reçoit plus automatiquement le nom du propriétaire du projet : chaque personne choisit son propre nom d'affichage.
 - Le workflow Android doit être exécuté et son artefact vérifié avant de déclarer l'APK prêt. Le backend doit être configuré séparément.
+
+
+## Hors connexion et SMS (mise à jour)
+- La coque de l’application est mise en cache par le service worker et les messages texte de démonstration déjà enregistrés restent sur le même téléphone. Cela permet de consulter l’historique local sans Internet, dans la limite du stockage disponible.
+- L’envoi vers un autre téléphone n’est pas possible sans aucun réseau. Les messages ne sont pas encore synchronisés entre utilisateurs ou appareils ; une file d’attente serveur nécessitera l’activation complète du backend.
+- Le bouton **SMS** dans une conversation ouvre l’application SMS Android avec le numéro demandé et le texte prérempli. L’utilisateur vérifie puis confirme lui-même l’envoi. Le réseau mobile et les éventuels frais de l’opérateur restent nécessaires.
+- Dans Paramètres, **Exporter mes messages** crée une sauvegarde JSON locale. Les pièces jointes temporaires et les notes vocales ne sont pas incluses dans cette sauvegarde.
+- Les appels vidéo nécessitent une connexion Internet ; ils ne fonctionnent pas par SMS ni hors connexion.
