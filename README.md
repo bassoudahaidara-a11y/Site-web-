@@ -64,3 +64,10 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Icônes SVG cohérentes avec la navigation de bureau, états actifs visibles et attributs d’accessibilité (`aria-label`, `aria-current`).
 - Prise en compte de la zone de sécurité inférieure des téléphones et masquage de la barre pendant une conversation ouverte.
 - Cette amélioration concerne l’interface ; les fonctions nécessitant un serveur restent signalées comme démonstratives.
+
+
+### Amélioration générale — profil et préférences
+- La photo de profil choisie dans l’aperçu local est désormais conservée sur l’appareil avec une limite de 1 Mo.
+- Le nom et la biographie sont restaurés à l’ouverture de l’application et rechargés dans la fenêtre de profil.
+- Le profil et sa photo restent locaux à cet appareil ; ils ne sont pas synchronisés avec d’autres utilisateurs.
+- Le thème choisi reste enregistré localement.
