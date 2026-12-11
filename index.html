@@ -83,6 +83,44 @@ button:focus-visible,input:focus-visible{outline:3px solid #51d4c877;outline-off
 @media(max-width:760px){.authscreen{background:radial-gradient(ellipse at 10% 0%,#454b92 0,transparent 42%),linear-gradient(155deg,#141936,#1d3154 72%,#19414f);padding:18px 17px;gap:18px}.authintro h1{font-size:32px;letter-spacing:-1.3px}.authintro p{font-size:12px;line-height:1.6}.authcard{border-radius:24px;padding:22px 20px}.authcard h2{font-size:24px;margin-top:19px}.authform{gap:10px}.authfield input{min-height:45px}.authfoot{font-size:9px}.authscreen:before{width:320px;height:320px;left:-200px;bottom:-170px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Profil et préférences — panneaux de démonstration */
+.sheetbackdrop{position:fixed;inset:0;z-index:20;background:#10142c88;backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;animation:fadein .2s ease}
+.sheet{width:min(100%,520px);max-height:min(88dvh,760px);overflow:auto;background:#fff;border-radius:26px;box-shadow:0 30px 100px #080b2870;animation:rise .28s ease}
+.sheettop{padding:23px 25px 18px;background:linear-gradient(120deg,#191e43,#30376b 70%,#286b77);color:#fff;position:relative;overflow:hidden}
+.sheettop:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-80px;top:-130px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05}
+.sheettoprow{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.sheettop h2{font-size:21px;margin:16px 0 4px;letter-spacing:-.5px}
+.sheettop p{font-size:11px;color:#c6cbe7;margin:0}
+.sheetclose{width:35px;height:35px;border:1px solid #ffffff30;background:#ffffff15;color:white;border-radius:12px;font-size:19px;cursor:pointer}
+.profilehero{display:flex;align-items:center;gap:15px;margin-top:18px;position:relative;z-index:1}
+.profilephoto{width:66px;height:66px;border-radius:22px;background:linear-gradient(135deg,#ffbd9d,#f47a91);display:grid;place-items:center;color:#fff;font-size:25px;font-weight:850;border:3px solid #ffffff55;box-shadow:0 8px 20px #0b123a55;overflow:hidden}
+.profilephoto img{width:100%;height:100%;object-fit:cover}
+.profilehero strong{font-size:15px}.profilehero small{display:block;color:#c6cbe7;margin-top:5px;font-size:10px}
+.sheetbody{padding:22px 25px 25px}
+.sheetsection{font-size:10px;font-weight:850;letter-spacing:1.3px;color:#8589a5;margin:4px 0 13px}
+.sheetgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sheetfield{display:grid;gap:6px;font-size:10px;font-weight:750;color:#666b88}
+.sheetfield.full{grid-column:1/-1}
+.sheetfield input,.sheetfield textarea{width:100%;border:1px solid #e9eaf3;background:#fafaff;border-radius:12px;padding:12px;color:#282c4c;font:13px inherit;outline:none;resize:vertical}
+.sheetfield input:focus,.sheetfield textarea:focus{border-color:#958cf4;box-shadow:0 0 0 3px #7768f515}
+.sheetactions{display:flex;gap:9px;margin-top:18px}
+.sheetactions button{flex:1;border:0;border-radius:13px;padding:13px;font-weight:800;cursor:pointer}
+.sheetprimary{background:linear-gradient(105deg,#7164ee,#4f9ed5);color:#fff}
+.sheetsecondary{background:#f1f0ff;color:#6559d5}
+.sheetnote{font-size:10px;line-height:1.6;color:#8589a5;margin:13px 0 0}
+.themechoices{display:flex;gap:9px;margin:12px 0 18px}
+.themechip{flex:1;border:1px solid #e8e8f1;border-radius:13px;padding:10px;background:#fff;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:750;color:#555a79;cursor:pointer}
+.themechip i{width:22px;height:22px;border-radius:8px;display:block;background:linear-gradient(135deg,#171b3b,#7768f5)}
+.themechip[data-theme="light"] i{background:linear-gradient(135deg,#f4f5fb,#fff);border:1px solid #ddd}
+.themechip.active{border-color:#8176f2;background:#f5f4ff;color:#5e55c8}
+body.softmode{--canvas:#f8f7ff;--sent:#e5f5f2}
+body.softmode .conversation{background:linear-gradient(145deg,#fbfffe,#f4f9ff)}
+body.softmode .messages{background-color:#f6fbfb}
+body.softmode .bubble.mine{background:linear-gradient(135deg,#e5f7f3,#e8edff)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.sheetbackdrop{padding:9px;align-items:end}.sheet{border-radius:24px 24px 18px 18px;max-height:92dvh}.sheetbody{padding:19px}.sheettop{padding:20px}.sheetgrid{grid-template-columns:1fr}.sheetfield.full{grid-column:auto}}
+
 </style></head>
 <body><section class="authscreen" id="authscreen">
 <div class="authintro"><div class="authlogo">✦</div><h1>Vos proches.<br>Votre monde.<br>Votre espace.</h1><p>Bienvenue sur WhatsApp Bassouda : une messagerie imaginée pour rapprocher les personnes, simplement et avec élégance.</p><div class="authpoints"><span><b>✦</b> Une expérience claire et agréable</span><span><b>✦</b> Discussions privées et groupes</span><span><b>✦</b> Pensée pour rester légère</span></div></div>
@@ -114,6 +152,24 @@ button:focus-visible,input:focus-visible{outline:3px solid #51d4c877;outline-off
 <main class="conversation"><section class="welcome" id="welcome"><div class="orb">✦</div><h2>Tout commence ici.</h2><p>Bienvenue dans votre espace de discussion. Choisissez une conversation et retrouvez vos proches dans une interface pensée pour vous.</p><div style="font-size:11px;color:var(--violet);font-weight:700">WHATSAPP BASSOUDA · APERÇU</div></section>
 <header class="chathead" id="chathead" hidden><button class="mobileback" id="back">‹</button><div class="avatar" id="headavatar">A</div><div><div class="headname" id="headname">Aminata</div><div class="status" id="headstatus">● En ligne · Démo</div></div><div class="headactions"><button id="audio" title="Appel audio">☎</button><button id="video" title="Appel vidéo">▣</button><button id="details" title="Informations">···</button></div></header>
 <div class="messages" id="messages" hidden></div><div class="composerwrap" id="composerwrap" hidden><div class="replyhint">Vos conversations restent privées dans cette maquette locale.</div><div class="composer"><button id="attach" title="Joindre un fichier">＋</button><button id="emoji" title="Emoji">☺</button><input id="message" placeholder="Écrivez votre message..." autocomplete="off"><button id="voice" title="Message vocal">♬</button><button class="send" id="send" aria-label="Envoyer">➤</button></div></div></main></div>
+
+<div class="sheetbackdrop" id="profileSheet" hidden>
+<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<header class="sheettop"><div class="sheettoprow"><span class="eyebrow" style="color:#8fe5df">ESPACE PERSONNEL</span><button class="sheetclose" id="closeSheet" aria-label="Fermer">×</button></div><h2 id="sheetTitle">Votre profil</h2><p>Personnalisez votre présence sur WhatsApp Bassouda.</p><div class="profilehero"><div class="profilephoto" id="profilePhoto">B</div><div><strong id="profilePreviewName">Bassouda</strong><small>Profil de démonstration</small></div></div></header>
+<div class="sheetbody"><div class="sheetsection">INFORMATIONS DU PROFIL</div>
+<div class="sheetgrid">
+<label class="sheetfield">Nom affiché<input id="profileName" value="Bassouda" maxlength="40"></label>
+<label class="sheetfield">Photo de profil<input id="profileImage" type="file" accept="image/*"></label>
+<label class="sheetfield full">À propos<textarea id="profileBio" rows="2" maxlength="120" placeholder="Quelques mots sur vous...">Disponible sur WhatsApp Bassouda ✨</textarea></label>
+<label class="sheetfield">Téléphone<input value="À configurer" disabled></label>
+<label class="sheetfield">Adresse e-mail<input value="À configurer" disabled></label>
+</div>
+<p class="sheetnote">Aperçu local uniquement : la photo et les modifications ne sont pas envoyées sur Internet. Le numéro et l’e-mail seront liés au compte après activation de l’authentification.</p>
+<div class="sheetactions"><button class="sheetsecondary" id="cancelProfile">Annuler</button><button class="sheetprimary" id="saveProfile">Enregistrer l’aperçu</button></div>
+<div class="sheetsection" style="margin-top:25px">APPARENCE</div><div class="themechoices"><button class="themechip active" data-theme="classic"><i></i> Nuit & violet</button><button class="themechip" data-theme="light"><i></i> Douce lumière</button></div>
+<p class="sheetnote">Les préférences d’apparence sont appliquées à cette session de démonstration.</p>
+</div></section></div>
+
 <script>
 const people=[{id:1,name:"Aminata",text:"Salut ! Comment vas-tu ?",time:"09:42",unread:2,initial:"A",color:"linear-gradient(135deg,#ffbd9d,#f47a91)"},{id:2,name:"Famille ❤️",text:"Maman : Bonne journée à tous",time:"Hier",unread:0,initial:"F",color:"linear-gradient(135deg,#69c7c0,#4f78c9)"},{id:3,name:"Moussa",text:"Le document est prêt.",time:"Lun.",unread:0,initial:"M",color:"linear-gradient(135deg,#f5b76b,#df6b88)"},{id:4,name:"Groupe Étude",text:"Vous : D'accord, merci !",time:"Dim.",unread:0,initial:"É",color:"linear-gradient(135deg,#b98af2,#ee91c0)"}];
 const history={1:[{text:"Salut ! Comment vas-tu ?",mine:false,time:"09:42"},{text:"Je vais bien, merci ! Et toi ?",mine:true,time:"09:44"}],2:[{text:"Bonne journée à tous ❤️",mine:false,time:"Hier"}],3:[{text:"Le document est prêt.",mine:false,time:"Lun."}],4:[{text:"Réunion à 16 h ?",mine:false,time:"Dim."},{text:"D'accord, merci !",mine:true,time:"Dim."}]};
@@ -133,6 +189,21 @@ $("showSignup").onclick=()=>setAuthMode("signup");$("showLogin").onclick=()=>set
 signupform.onsubmit=e=>{e.preventDefault();authnotice.textContent="L’écran d’inscription est prêt, mais la création de compte n’est pas encore activée. Aucun numéro, e-mail ou mot de passe n’a été envoyé ni enregistré. La prochaine étape sera de connecter un service sécurisé d’authentification.";authnotice.style.display="block"};
 loginform.onsubmit=e=>{e.preventDefault();authnotice.textContent="La connexion réelle n’est pas encore disponible : aucun serveur de comptes n’est connecté. Vous pouvez explorer l’interface en mode démo.";authnotice.style.display="block"};
 $("demobtn").onclick=()=>{authscreen.style.display="none";$("app").style.display="grid";};
+
+
+const profileSheet=$("profileSheet");
+let chosenPhoto="";
+function showProfile(){profileSheet.hidden=false;$("profileName").value=$("profilePreviewName").textContent;$("profileName").focus()}
+function hideProfile(){profileSheet.hidden=true}
+$("closeSheet").onclick=hideProfile;$("cancelProfile").onclick=hideProfile;
+profileSheet.addEventListener("click",e=>{if(e.target===profileSheet)hideProfile()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!profileSheet.hidden)hideProfile()});
+$("profileName").addEventListener("input",e=>{$("profilePreviewName").textContent=e.target.value||"Votre nom"});
+$("profileImage").addEventListener("change",e=>{let file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){toast("Choisissez un fichier image.");return}if(file.size>3*1024*1024){toast("Image trop volumineuse : 3 Mo maximum pour cet aperçu.");e.target.value="";return}let reader=new FileReader();reader.onload=()=>{chosenPhoto=reader.result;$("profilePhoto").innerHTML="";let img=document.createElement("img");img.src=chosenPhoto;$("profilePhoto").append(img);document.querySelector(".profilemini .avatar").innerHTML="";let mini=document.createElement("img");mini.src=chosenPhoto;document.querySelector(".profilemini .avatar").append(mini)};reader.readAsDataURL(file)});
+$("saveProfile").onclick=()=>{let name=$("profileName").value.trim()||"Bassouda";$("profilePreviewName").textContent=name;document.querySelector(".profilemini strong").textContent=name;document.querySelector(".profilemini small").textContent="Mon profil · Démo";document.querySelector(".profilemini .avatar").textContent=chosenPhoto?"":name.slice(0,1).toUpperCase();toast("Aperçu du profil mis à jour sur cet appareil.");hideProfile()};
+document.querySelector(".profilemini").style.cursor="pointer";document.querySelector(".profilemini").title="Ouvrir mon profil";document.querySelector(".profilemini").addEventListener("click",showProfile);
+document.querySelectorAll('[data-tab="settings"]').forEach(el=>el.addEventListener("click",showProfile));
+document.querySelectorAll(".themechip").forEach(el=>el.addEventListener("click",()=>{document.querySelectorAll(".themechip").forEach(x=>x.classList.remove("active"));el.classList.add("active");document.body.classList.toggle("softmode",el.dataset.theme==="light")}));
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));renderList();
 </script></body></html>
