@@ -12,7 +12,10 @@ Prototype PWA mobile-first d'une messagerie légère, créé pour évoluer vers 
 - Profil local de démonstration avec aperçu de photo et choix de thème.
 - Espace Contacts avec recherche et raccourci vers les conversations de démonstration.
 - Espace Groupes avec cartes de présentation et création de groupes en aperçu local.
-- Onglets Chaînes, Statuts et Appels encore en attente de connexion aux services réels.
+- Espaces Chaînes, Statuts et Appels avec cartes et historiques de démonstration ; les actions réseau restent à connecter.
+- Espace Paramètres avec préférences interactives locales et accès au profil.
+- Navigation mobile inférieure dédiée, en complément de la navigation latérale sur grand écran.
+- Interface visuelle harmonisée sur tous les espaces, avec cartes, états vides, retours d’action et adaptations aux petits écrans.
 - Manifest PWA et service worker pour la mise en cache de l'interface.
 
 ## Important
