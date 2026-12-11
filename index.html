@@ -368,7 +368,7 @@ $("demobtn").onclick=()=>{authscreen.style.display="none";$("app").style.display
 
 
 const profileSheet=$("profileSheet");
-const savedProfile=readLocal("wb_demo_profile_v1",{name:"",bio:""});
+let savedProfile=readLocal("wb_demo_profile_v1",{name:"",bio:""});if(savedProfile&&savedProfile.name==="Bassouda"){savedProfile={...savedProfile,name:""};writeLocal("wb_demo_profile_v1",savedProfile)}
 let chosenPhoto=savedProfile.photo||"";
 $("profilePreviewName").textContent=savedProfile.name||"Votre nom";
 $("profileName").value=savedProfile.name||"";
