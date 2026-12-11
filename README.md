@@ -45,3 +45,8 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Les directives de sécurité qui doivent être envoyées comme en-têtes HTTP (notamment `Content-Security-Policy` avec `frame-ancestors`, `Strict-Transport-Security`, `X-Content-Type-Options` et `Permissions-Policy`) doivent être configurées chez l’hébergeur. Une balise meta ne remplace pas ces en-têtes.
 - Le service worker ne met en cache que les requêtes GET de même origine, évite les chemins API et utilise le réseau en priorité pour la page principale. Il ne doit jamais être considéré comme un système d'authentification ou de chiffrement.
 - Avant le lancement public : backend d'authentification, règles d'accès serveur (RLS), validation côté serveur, limitation de débit, journalisation sans secrets, stockage privé des médias, HTTPS et audit indépendant du chiffrement de bout en bout.
+
+
+### Interface et icônes
+- Les commandes principales utilisent désormais des icônes SVG vectorielles intégrées (navigation, appels audio/vidéo, pièces jointes, emoji, microphone, envoi et réglages). Elles restent nettes sur écran haute densité et ne dépendent pas d'une police d'icônes ou d'un service externe.
+- Les boutons d'action ont des zones tactiles, des états de survol/focus et des libellés accessibles. Les appels restent des commandes de démonstration tant que la téléphonie réelle n'est pas intégrée.
