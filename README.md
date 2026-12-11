@@ -80,3 +80,13 @@ Servir le dossier avec un serveur web local ou publier le dépôt avec GitHub Pa
 - Correction de l’actualisation de la photo miniature après l’enregistrement du profil.
 - Cache du service worker actualisé pour que les appareils récupèrent la nouvelle interface.
 - Ces corrections améliorent la maquette locale ; elles ne remplacent pas un serveur de comptes, de messages, d’appels ou de stockage.
+
+
+### Vérifications et fondations — décembre 2026
+- Autorisation navigateur de la caméra limitée à la même origine, afin de ne pas bloquer une future intégration d'appels vidéo ; l'accès effectif reste soumis à l'autorisation explicite de l'utilisateur.
+- Politique CSP : autorisation explicite du lecteur YouTube sans cookies. Les connexions réseau restent limitées à la même origine tant que l'URL exacte du projet Supabase n'est pas configurée ; aucun domaine externe générique n'est autorisé.
+- Ajout d'une icône SVG et déclaration PWA complète (nom, portée, couleurs et icône).
+- Cache hors connexion version 12 : la page, le manifeste et l'icône de l'application sont pré-mis en cache. Les médias externes et les appels ne sont pas téléchargés en arrière-plan.
+- Architecture cible : Supabase Auth pour les comptes, Postgres avec RLS pour les conversations et membres, Realtime pour les nouveaux messages, Storage privé pour les médias, Web Push pour les notifications et WebRTC avec signalisation serveur pour les appels.
+- Économie de données : pagination des conversations, synchronisation incrémentale par curseur, images miniatures, chargement des médias uniquement à la demande, compression côté client avant envoi lorsque possible, et file d'attente hors connexion. Ces mécanismes nécessitent le backend et le stockage distant ; ils ne sont pas encore présentés comme actifs.
+- Limite importante : aucun compte Supabase n'est configuré dans le dépôt. Les clés privées ne doivent jamais être placées dans le code du navigateur. L'intégration réelle nécessitera l'URL et la clé publique anon du projet, puis des politiques RLS vérifiées ; les secrets serveur resteront côté serveur.
